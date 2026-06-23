@@ -1,0 +1,77 @@
+@import "tailwindcss";
+@plugin "tailwindcss-animate";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+
+@theme {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-hover: var(--hover);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --background: #f8f9fa;
+  --surface: #ffffff;
+  --foreground: #1f2937;
+  --muted-foreground: #6b7280;
+  --border: #e5e7eb;
+  --hover: #f3f4f6;
+  --primary: #f26a21;
+  --primary-foreground: #ffffff;
+  --secondary: #6aa84f;
+  --secondary-foreground: #ffffff;
+  --accent: #f9e79f;
+  --accent-foreground: #7c5e10;
+}
+
+.dark {
+  --background: #121212;
+  --surface: #1a1a1a;
+  --foreground: #ffffff;
+  --muted-foreground: #bdbdbd;
+  --border: #2e2e2e;
+  --hover: #232323;
+  --primary: #f26a21;
+  --primary-foreground: #ffffff;
+  --secondary: #6aa84f;
+  --secondary-foreground: #ffffff;
+  --accent: #f9e79f;
+  --accent-foreground: #2e2e2e;
+}
+
+* {
+  border-color: var(--border);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+::selection {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: var(--border);
+  border-radius: 999px;
+}
