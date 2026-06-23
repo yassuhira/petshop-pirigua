@@ -1,0 +1,12 @@
+.env
+node_modules/
+__pycache__/
+*.pyc
+
+petshop-pirigua-backend/.env
+petshop-pirigua-backend/venv/
+petshop-pirigua-backend/app/**/__pycache__/
+
+petshop-pirigua-frontend/.env
+petshop-pirigua-frontend/node_modules/
+petshop-pirigua-frontend/dist/

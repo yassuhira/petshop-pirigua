@@ -1,0 +1,12 @@
+{
+  "name": "petshop-pirigua",
+  "version": "1.0.0",
+  "scripts": {
+    "backend": "cd petshop-pirigua-backend && uvicorn app.main:app --reload",
+    "frontend": "cd petshop-pirigua-frontend && npm run dev",
+    "dev": "concurrently \"npm run backend\" \"npm run frontend\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}
