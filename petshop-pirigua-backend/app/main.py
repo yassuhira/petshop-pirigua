@@ -1,10 +1,16 @@
 from contextlib import asynccontextmanager
+from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from .database import get_client
 from .routers import categorias, produtos, relatorios, vendas
+
+
+FRONTEND_DIST = Path(__file__).resolve().parents[2] / "petshop-pirigua-frontend" / "dist"
 
 
 @asynccontextmanager
@@ -29,6 +35,22 @@ app.include_router(vendas.router)
 app.include_router(relatorios.router)
 
 
-@app.get("/")
+@app.get("/health")
 def health():
     return {"status": "ok"}
+
+
+if (FRONTEND_DIST / "assets").exists():
+    app.mount("/assets", StaticFiles(directory=FRONTEND_DIST / "assets"), name="assets")
+
+
+@app.get("/{full_path:path}", include_in_schema=False)
+def serve_frontend(full_path: str):
+    if not FRONTEND_DIST.exists():
+        raise HTTPException(status_code=404, detail="Frontend build not found")
+
+    requested_file = FRONTEND_DIST / full_path
+    if requested_file.is_file():
+        return FileResponse(requested_file)
+
+    return FileResponse(FRONTEND_DIST / "index.html")

@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: petshop-pirigua
+    runtime: python
+    buildCommand: pip install -r petshop-pirigua-backend/requirements.txt && npm ci --prefix petshop-pirigua-frontend && npm run build --prefix petshop-pirigua-frontend
+    startCommand: uvicorn app.main:app --app-dir petshop-pirigua-backend --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
